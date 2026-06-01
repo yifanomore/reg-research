@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>晶華國際酒店集團｜企業研究報告</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D49A;
+    --gold-pale: #F5EDD6;
+    --charcoal: #1A1A1A;
+    --dark: #0D0D0D;
+    --mid: #3A3A3A;
+    --smoke: #888;
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --section-pad: 80px 60px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Noto Sans TC', sans-serif; background: var(--cream); color: var(--charcoal); font-size: 15px; line-height: 1.8; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(13,13,13,0.94); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 60px; border-bottom: 1px solid rgba(201,168,76,0.3); }
+  .nav-brand { font-family: 'Playfair Display', serif; font-size: 15px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; transition: color .25s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  #hero { min-height: 100vh; background: var(--dark); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding-top: 60px; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.12) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 60%); }
+  .hero-lines { position: absolute; inset: 0; opacity: 0.06; background-image: repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,168,76,0.8) 59px, rgba(201,168,76,0.8) 60px); }
+  .hero-content { position: relative; text-align: center; max-width: 860px; padding: 0 40px; animation: fadeUp .9s ease both; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: rgba(201,168,76,0.5); }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 6vw, 72px); color: var(--white); line-height: 1.15; margin-bottom: 8px; }
+  h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 32px; }
+  .hero-desc { font-size: 16px; color: rgba(255,255,255,0.6); max-width: 560px; margin: 0 auto 48px; font-family: 'Noto Serif TC', serif; font-weight: 300; line-height: 2; }
+  .hero-meta { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold); display: block; }
+  .hero-stat .label { font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+
+  /* SECTIONS */
+  section { padding: var(--section-pad); }
+  .section-header { margin-bottom: 48px; }
+  .section-num { font-family: 'Playfair Display', serif; font-size: 11px; color: var(--gold); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px); color: var(--charcoal); line-height: 1.2; margin-bottom: 16px; }
+  .section-lead { font-size: 15px; color: var(--smoke); max-width: 600px; font-family: 'Noto Serif TC', serif; font-weight: 300; }
+  .gold-bar { width: 48px; height: 2px; background: var(--gold); margin-bottom: 20px; }
+
+  /* FAMILY */
+  #family { background: var(--dark); color: var(--white); }
+  #family h2 { color: var(--white); }
+  #family .section-lead { color: rgba(255,255,255,0.5); }
+  #family .section-num { color: var(--gold); }
+
+  /* Family overview */
+  .family-tree { display: grid; grid-template-columns: 1fr; gap: 2px; margin-bottom: 60px; }
+  .gen-row { display: grid; grid-template-columns: 100px 1fr; align-items: stretch; gap: 2px; }
+  .gen-label { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.2); display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; text-orientation: upright; font-size: 10px; letter-spacing: 4px; color: var(--gold); }
+  .gen-members { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; }
+  .gen-card { background: rgba(255,255,255,0.04); padding: 28px 24px; border-top: 2px solid rgba(201,168,76,0.15); transition: all .3s; }
+  .gen-card:hover { background: rgba(201,168,76,0.07); border-top-color: var(--gold); }
+  .gen-card-name { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 4px; }
+  .gen-card-en { font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,0.3); margin-bottom: 14px; text-transform: uppercase; }
+  .gen-card-tag { display: inline-block; font-size: 9px; letter-spacing: 2px; padding: 3px 10px; border: 1px solid rgba(201,168,76,0.4); color: var(--gold); margin-bottom: 14px; }
+  .gen-card-desc { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.8; }
+
+  /* People profiles */
+  .people-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .person-card { background: rgba(255,255,255,0.03); padding: 36px 32px; border-left: 2px solid rgba(201,168,76,0.2); transition: all .3s; }
+  .person-card:hover { background: rgba(201,168,76,0.05); border-left-color: var(--gold); }
+  .person-gen { font-size: 9px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
+  .person-name { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--white); margin-bottom: 4px; }
+  .person-title { font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 2px; margin-bottom: 20px; }
+  .person-quote { font-family: 'Noto Serif TC', serif; font-size: 13px; color: var(--gold); font-style: italic; border-left: 2px solid rgba(201,168,76,0.4); padding-left: 14px; margin-bottom: 20px; line-height: 1.8; }
+  .person-facts { list-style: none; }
+  .person-facts li { font-size: 12px; color: rgba(255,255,255,0.5); padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); line-height: 1.7; }
+  .person-facts li:last-child { border-bottom: none; }
+  .person-facts li::before { content: '—'; color: var(--gold); margin-right: 8px; }
+
+  /* TIMELINE */
+  #history { background: var(--charcoal); color: var(--white); }
+  #history h2 { color: var(--white); }
+  #history .section-lead { color: rgba(255,255,255,0.5); }
+  #history .section-num { color: var(--gold); }
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: rgba(201,168,76,0.3); }
+  .tl-item { position: relative; margin-bottom: 40px; }
+  .tl-dot { position: absolute; left: -36px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,0.2); }
+  .tl-year { font-family: 'Playfair Display', serif; font-size: 13px; color: var(--gold); letter-spacing: 2px; margin-bottom: 6px; }
+  .tl-title { font-size: 16px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+  .tl-body { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.8; }
+
+  /* BRANDS — positioning matrix */
+  #brands { background: var(--cream); }
+  .pm-row { display: grid; grid-template-columns: 80px 1fr; gap: 8px; margin-bottom: 8px; align-items: stretch; }
+  .pm-tier-col { display: flex; align-items: flex-start; padding-top: 2px; }
+  .pm-tier-badge { font-size: 10px; letter-spacing: 1px; padding: 8px 10px; border-radius: 4px; text-align: center; line-height: 1.5; width: 100%; }
+  .pm-luxury { background: rgba(201,168,76,0.15); color: #7a5000; border: 1px solid rgba(201,168,76,0.4); }
+  .pm-culture { background: rgba(59,130,246,0.1); color: #1e3a6e; border: 1px solid rgba(59,130,246,0.25); }
+  .pm-resort { background: rgba(16,185,129,0.1); color: #064e3b; border: 1px solid rgba(16,185,129,0.25); }
+  .pm-urban { background: rgba(107,114,128,0.1); color: #374151; border: 1px solid rgba(107,114,128,0.25); }
+  .pm-cards { display: grid; gap: 8px; }
+  .pm-card { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: 6px; padding: 20px 22px; transition: box-shadow .25s; }
+  .pm-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .pm-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; gap: 12px; }
+  .pm-name { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--charcoal); margin-bottom: 2px; }
+  .pm-en { font-size: 10px; color: var(--smoke); letter-spacing: 2px; }
+  .pm-price { font-size: 11px; color: var(--mid); background: rgba(0,0,0,0.04); padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .pm-desc { font-size: 13px; color: var(--mid); line-height: 1.75; margin-bottom: 12px; }
+  .pm-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pm-tag { font-size: 10px; padding: 2px 9px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.1); color: var(--mid); }
+  .pm-tag-primary { background: var(--charcoal); color: rgba(255,255,255,0.85); border-color: var(--charcoal); }
+  .pm-divider { height: 1px; background: rgba(0,0,0,0.07); margin: 28px 0; }
+  .pm-section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--smoke); margin-bottom: 12px; }
+  .pm-fnb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pm-fnb-card { background: var(--white); border: 1px dashed rgba(0,0,0,0.12); border-radius: 6px; padding: 20px 22px; }
+  .pm-fnb-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--smoke); margin-bottom: 6px; }
+  .pm-fnb-title { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--charcoal); margin-bottom: 8px; }
+  .pm-fnb-desc { font-size: 13px; color: var(--mid); line-height: 1.75; }
+  .pm-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; }
+  .pm-legend-item { background: var(--white); border: 1px solid rgba(0,0,0,0.06); padding: 18px 20px; border-left: 3px solid var(--gold); }
+  .pm-legend-title { font-size: 13px; font-weight: 500; color: var(--charcoal); margin-bottom: 6px; }
+  .pm-legend-desc { font-size: 12px; color: var(--mid); line-height: 1.75; }
+  @media (max-width: 600px) {
+    .pm-row { grid-template-columns: 1fr; }
+    .pm-tier-col { display: none; }
+    .pm-fnb-row { grid-template-columns: 1fr; }
+  }
+
+  /* IHG */
+  #ihg { background: #0f1318; color: var(--white); }
+  #ihg h2 { color: var(--white); }
+  #ihg .section-lead { color: rgba(255,255,255,0.5); }
+  #ihg .section-num { color: var(--gold); }
+  .deal-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2px; margin-bottom: 48px; }
+  .deal-step { background: rgba(255,255,255,0.04); padding: 32px 28px; border-top: 2px solid rgba(201,168,76,0.2); transition: background .3s; }
+  .deal-step:hover { background: rgba(201,168,76,0.06); border-top-color: var(--gold); }
+  .deal-step-year { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--gold); margin-bottom: 12px; line-height: 1; }
+  .deal-step-title { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 8px; }
+  .deal-step-body { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.8; }
+  .roi-box { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25); padding: 40px 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; margin-top: 48px; }
+  .roi-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); margin-bottom: 8px; }
+  .roi-note { font-size: 13px; color: rgba(255,255,255,0.5); max-width: 380px; line-height: 1.8; }
+  .roi-nums { display: flex; gap: 40px; flex-wrap: wrap; }
+  .roi-num-item { text-align: center; }
+  .roi-num-item .val { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--white); display: block; }
+  .roi-num-item .val span { color: var(--gold); }
+  .roi-num-item .lbl { font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,0.4); }
+
+  /* FUTURE */
+  #future { background: var(--white); }
+  .roadmap { display: grid; gap: 0; border: 1px solid rgba(0,0,0,0.08); overflow: hidden; }
+  .rm-row { display: grid; grid-template-columns: 120px 1fr; border-bottom: 1px solid rgba(0,0,0,0.06); transition: background .25s; }
+  .rm-row:last-child { border-bottom: none; }
+  .rm-row:hover { background: var(--gold-pale); }
+  .rm-year-col { background: var(--charcoal); color: var(--gold); font-family: 'Playfair Display', serif; font-size: 20px; display: flex; align-items: center; justify-content: center; padding: 28px 20px; text-align: center; }
+  .rm-content-col { padding: 28px 36px; }
+  .rm-items { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .rm-tag { font-size: 11px; padding: 5px 14px; letter-spacing: 1px; border: 1px solid rgba(0,0,0,0.15); color: var(--mid); display: inline-block; }
+  .rm-tag.highlight { background: var(--charcoal); color: var(--gold); border-color: var(--charcoal); }
+  .rm-tag.overseas { background: rgba(201,168,76,0.12); border-color: var(--gold); color: #8B6914; }
+
+  /* STRATEGY */
+  #strategy { background: var(--cream); }
+  .strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .strat-card { padding: 40px 32px; background: var(--white); border-left: 3px solid var(--gold); }
+  .strat-icon { font-size: 28px; margin-bottom: 18px; }
+  .strat-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--charcoal); margin-bottom: 12px; }
+  .strat-body { font-size: 13px; color: var(--mid); line-height: 1.9; }
+
+  /* FINANCIALS */
+  #financials { background: var(--charcoal); color: var(--white); }
+  #financials h2 { color: var(--white); }
+  #financials .section-lead { color: rgba(255,255,255,0.5); }
+  #financials .section-num { color: var(--gold); }
+  .fin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2px; }
+  .fin-card { background: rgba(255,255,255,0.04); padding: 36px 28px; border-bottom: 2px solid rgba(201,168,76,0.2); transition: all .3s; }
+  .fin-card:hover { background: rgba(201,168,76,0.06); border-bottom-color: var(--gold); }
+  .fin-val { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--gold); margin-bottom: 8px; line-height: 1; }
+  .fin-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+  .fin-note { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+  /* INSIGHT */
+  #insight { background: var(--dark); color: var(--white); }
+  #insight h2 { color: var(--white); }
+  #insight .section-num { color: var(--gold); }
+  .insight-quote { border-left: 3px solid var(--gold); padding: 32px 40px; margin-bottom: 48px; font-family: 'Noto Serif TC', serif; font-size: 18px; color: rgba(255,255,255,0.75); line-height: 2; font-style: italic; font-weight: 300; }
+  .insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .insight-item { padding: 32px 36px; background: rgba(255,255,255,0.04); }
+  .insight-item-title { font-size: 13px; color: var(--gold); letter-spacing: 2px; margin-bottom: 12px; text-transform: uppercase; }
+  .insight-item-body { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.9; }
+
+  /* FOOTER */
+  footer { background: var(--dark); padding: 40px 60px; border-top: 1px solid rgba(201,168,76,0.2); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 14px; color: var(--gold); letter-spacing: 3px; }
+  .footer-note { font-size: 11px; color: rgba(255,255,255,0.25); letter-spacing: 1px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* UTIL */
+  .gold { color: var(--gold); }
+
+  @media (max-width: 900px) {
+    .people-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    :root { --section-pad: 60px 28px; }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .insight-grid { grid-template-columns: 1fr; }
+    .roi-box { padding: 28px; }
+    footer { padding: 32px 28px; flex-direction: column; }
+    .hero-meta { gap: 24px; }
+    .gen-row { grid-template-columns: 1fr; }
+    .gen-label { writing-mode: horizontal-tb; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Silks Hotel Group</div>
+  <div class="nav-links">
+    <a href="#family">家族</a>
+    <a href="#history">歷程</a>
+    <a href="#brands">品牌</a>
+    <a href="#ihg">IHG</a>
+    <a href="#future">佈局</a>
+    <a href="#strategy">戰略</a>
+    <a href="#insight">分析</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">企業研究報告</div>
+    <h1>晶華<em>國際</em><br>酒店集團</h1>
+    <div class="hero-sub">Silks Hotel Group｜股票代號 2707</div>
+    <p class="hero-desc">從台北一家五星飯店起家，歷經品牌收購、策略轉型，<br>成為台灣最具代表性的跨國飯店集團</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><span class="num">1976</span><span class="label">創立年份</span></div>
+      <div class="hero-stat"><span class="num">NT$68.3億</span><span class="label">2025全年營收</span></div>
+      <div class="hero-stat"><span class="num">15+</span><span class="label">現有飯店據點</span></div>
+      <div class="hero-stat"><span class="num">4</span><span class="label">自有品牌</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILY -->
+<section id="family">
+  <div class="section-header reveal">
+    <div class="section-num">02 — 潘氏家族</div>
+    <div class="gold-bar"></div>
+    <h2>三代人<br>一部台灣商業傳奇</h2>
+    <p class="section-lead">從戰時特務到拆船大王，從天才地產大亨到國際飯店舵手——潘家三代各自走出截然不同的人生路，卻共享同一個家族的膽識基因。</p>
+  </div>
+
+  <!-- Family Overview Tree -->
+  <div class="family-tree reveal">
+    <div class="gen-row">
+      <div class="gen-label">第一代</div>
+      <div class="gen-members">
+        <div class="gen-card" style="border-top-color: var(--gold);">
+          <div class="gen-card-name">潘孝銳</div>
+          <div class="gen-card-en">Pan Hsiao-jui｜1920–2013</div>
+          <div class="gen-card-tag">拆船大王 · 晶華創辦人</div>
+          <div class="gen-card-desc">福州人，軍統特務出身，1949年隨國民政府來台，落腳高雄從事拆船業，創辦南豐鋼鐵公司致富。晚年虔誠信佛、投身慈善，捐助逾億元，享壽93歲。</div>
+        </div>
+      </div>
+    </div>
+    <div class="gen-row" style="margin-top: 2px;">
+      <div class="gen-label">第二代</div>
+      <div class="gen-members">
+        <div class="gen-card">
+          <div class="gen-card-name">潘思源</div>
+          <div class="gen-card-en">Pan Szu-yuan｜1952–</div>
+          <div class="gen-card-tag">長子 · 天才富豪 · 晶華創辦人</div>
+          <div class="gen-card-desc">政大新聞系，曾任《聯合報》記者，赴美後靠地產致富，被譽為「上海灘最大個體戶」。晶華奠基者，後因理念不合退出管理，仍為重要股東。</div>
+        </div>
+        <div class="gen-card">
+          <div class="gen-card-name">潘思亮</div>
+          <div class="gen-card-en">Steven Pan｜1965–</div>
+          <div class="gen-card-tag">次子 · 晶華董事長</div>
+          <div class="gen-card-desc">柏克萊大學經濟系、哥倫比亞大學MBA，曾任第一波士頓銀行。33歲臨危接班，帶領晶華歷經四大危機，締造全球首位買下超五星品牌的華人飯店業者傳奇。</div>
+        </div>
+        <div class="gen-card">
+          <div class="gen-card-name">蔣一惠</div>
+          <div class="gen-card-en">Jill Chiang｜1965–</div>
+          <div class="gen-card-tag">潘思亮之妻 · 集團董事</div>
+          <div class="gen-card-desc">與潘思亮同為柏克萊校友，在校相識後歷經美東西遠距離戀愛，結婚後返台。現任晶華集團正式董事，長年陪伴出席公開場合，是集團治理的重要一環。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three Portraits -->
+  <div class="people-grid reveal">
+    <div class="person-card">
+      <div class="person-gen">第一代｜創業者</div>
+      <div class="person-name">潘孝銳</div>
+      <div class="person-title">高雄拆船大王 · 晶華奠基人</div>
+      <div class="person-quote">「飯店是好的產業，認為兒子積德比他多。」</div>
+      <ul class="person-facts">
+        <li>福建福州人，同濟大學機械系，因此懂拆船</li>
+        <li>曾任戴笠將軍隨從參謀，軍統情報特務出身</li>
+        <li>1949年來台落腳高雄，創辦南豐鋼鐵</li>
+        <li>不懂英文卻走遍全球，拖回美國退役軍艦拆解</li>
+        <li>拆過荷蘭「新阿姆斯特丹號」，台灣最大廢船</li>
+        <li>1973年看好台北發展，啟動晶華飯店計畫</li>
+        <li>1987年創辦祥和基金會，累計捐助逾億元</li>
+        <li>虔誠佛教徒，與星雲法師頗有淵源，安厝佛光山</li>
+      </ul>
+    </div>
+    <div class="person-card">
+      <div class="person-gen">第二代長子｜天才隱者</div>
+      <div class="person-name">潘思源</div>
+      <div class="person-title">泛太平洋集團董事長 · 晶華創辦人</div>
+      <div class="person-quote">「做事要沉得住氣。我是潛水艇，而且還是核能的。」</div>
+      <ul class="person-facts">
+        <li>智商145，潘思亮稱：「他是仙，他太聰明了！」</li>
+        <li>政大新聞系，曾任《聯合報》記者</li>
+        <li>赴美深造後留當地創業，1977年成立泛太平洋集團</li>
+        <li>被徵召回台奠定晶華基礎，後因與陳由豪理念不合離開</li>
+        <li>中國一線城市地產大布局，上海擁有逾3萬坪商辦</li>
+        <li>被陸媒譽為「上海灘最大個體戶」，身價數百億</li>
+        <li>曾買下《新新聞》《商業周刊》，後售予李嘉誠獲利</li>
+        <li>收藏逾15萬件古文物，斥資6億購入私人飛機</li>
+        <li>仍為晶華重要股東，公開稱讚弟弟「做得很好」</li>
+      </ul>
+    </div>
+    <div class="person-card">
+      <div class="person-gen">第二代次子｜飯店舵手</div>
+      <div class="person-name">潘思亮</div>
+      <div class="person-title">晶華國際酒店集團董事長</div>
+      <div class="person-quote">「將心比心，利人利己——這是父親給我的家訓。」</div>
+      <ul class="person-facts">
+        <li>1965年生，柏克萊大學經濟學士、哥倫比亞大學MBA</li>
+        <li>曾任第一波士頓銀行財務管理分析師</li>
+        <li>1991年自美返台，1998年33歲成為飯店業最年輕董座</li>
+        <li>帶領晶華挺過金融風暴、921、SARS、COVID四大危機</li>
+        <li>2010年以5,600萬美元收購麗晶全球品牌，震驚業界</li>
+        <li>愛吃蔥油餅加蛋與剉冰，打泰拳、聽嘻哈上班途中</li>
+        <li>第一眼見到太太蔣一惠，立刻對友人說「她將成為我老婆」</li>
+        <li>育有兩女一子，2020年疫情中老來得子，56歲再當爸</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history">
+  <div class="section-header reveal">
+    <div class="section-num">03 — 發展歷程</div>
+    <div class="gold-bar"></div>
+    <h2>從靠行到主人<br>半世紀的品牌之路</h2>
+    <p class="section-lead">創辦人潘孝銳的一個地上權決策，開啟了台灣飯店業最具傳奇色彩的家族企業故事。</p>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1973 — 1990</div>
+      <div class="tl-title">創立與開幕</div>
+      <div class="tl-body">創辦人潘孝銳標下台北市地上權，與東帝士集團及國際麗晶簽約合作，以「台北麗晶酒店」之名於1990年正式開幕，總投資約40億元。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1991 — 1993</div>
+      <div class="tl-title">脫離麗晶、自立門戶</div>
+      <div class="tl-body">長子潘思源奠定晶華基礎後因理念不合離開，次子潘思亮自美返台接手管理。1993年基於永續經營理念，解除與國際麗晶的管理契約，正式更名「台北晶華酒店」。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1998 — 2000</div>
+      <div class="tl-title">上市與全面掌權</div>
+      <div class="tl-body">1998年台灣證交所上市（代號2707）。2000年東帝士集團財務危機爆發，潘家收購全部股權，結束共治局面，33歲的潘思亮正式全面領軍，成為業界最年輕董座。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2004 — 2008</div>
+      <div class="tl-title">多角化佈局</div>
+      <div class="tl-body">進軍連鎖餐飲市場，2006年取得達美樂披薩台灣特許經營權。2008年創立自有國際品牌「Silks」，旗下設立晶英酒店、捷絲旅兩大品牌，故宮晶華同年開幕。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2010</div>
+      <div class="tl-title">改寫台灣飯店史——收購麗晶全球品牌</div>
+      <div class="tl-body">以5,600萬美元向美商Carlson集團買下麗晶（Regent）全球品牌商標及特許權，涵蓋17家飯店與麗晶七海郵輪授權，成為台灣首位擁有國際頂級連鎖品牌的業者。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2018</div>
+      <div class="tl-title">引進IHG為策略夥伴</div>
+      <div class="tl-body">與全球最大酒店集團洲際酒店（IHG）策略結盟，以3,930萬美元出售麗晶全球業務51%股權，成立合資公司RHW，由IHG主導全球拓展，晶華持股49%。英文名稱更名為Silks Hotel Group。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2026 — 2028</div>
+      <div class="tl-title">資本回收，聚焦本業</div>
+      <div class="tl-body">依股東協議，IHG分兩階段再購入25%股權（合計3,850萬美元），使IHG持股升至76%。晶華保有24%，並享有2028年以4,224萬美元要求IHG買回之選擇權，累計回收金額達7,780萬美元，超越原始投資。</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="section-header reveal">
+    <div class="section-num">04 — 品牌版圖</div>
+    <div class="gold-bar"></div>
+    <h2>定位矩陣<br>四層品牌，六大市場</h2>
+    <p class="section-lead">依消費層級與住宿體驗類型分層，各品牌精準鎖定不重疊的目標客群，形成完整的市場覆蓋。</p>
+  </div>
+
+  <div class="reveal">
+
+    <!-- TIER ROW: Luxury -->
+    <div class="pm-row">
+      <div class="pm-tier-col">
+        <div class="pm-tier-badge pm-luxury">頂級<br>奢華</div>
+      </div>
+      <div class="pm-cards" style="grid-template-columns: 1fr;">
+        <div class="pm-card">
+          <div class="pm-card-top">
+            <div>
+              <div class="pm-name">台北晶華</div>
+              <div class="pm-en">Regent Taipei</div>
+            </div>
+            <div class="pm-price">NT$10,000+</div>
+          </div>
+          <div class="pm-desc">全球麗晶品牌在台旗艦店，538間客房，結合頂級飯店、精品商場（麗晶精品）與米其林級餐飲的複合業態。定位為台北城市商務與度假的最高端選擇。</div>
+          <div class="pm-tags">
+            <span class="pm-tag pm-tag-primary">國際商務旅客</span>
+            <span class="pm-tag pm-tag-primary">高端觀光客</span>
+            <span class="pm-tag">企業高層眷屬（精品消費）</span>
+            <span class="pm-tag">外籍高管長住</span>
+            <span class="pm-tag">頂級宴請場合</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER ROW: Cultural Premium -->
+    <div class="pm-row">
+      <div class="pm-tier-col">
+        <div class="pm-tier-badge pm-culture">文化<br>精品</div>
+      </div>
+      <div class="pm-cards" style="grid-template-columns: 1fr 1fr;">
+        <div class="pm-card">
+          <div class="pm-card-top">
+            <div>
+              <div class="pm-name">晶英酒店</div>
+              <div class="pm-en">Silks Place</div>
+            </div>
+            <div class="pm-price">NT$5,000–8,000</div>
+          </div>
+          <div class="pm-desc">深度融入在地文化的五星度假品牌，每個據點量身打造，強調文化共生。現有台南、太魯閣兩館。</div>
+          <div class="pm-tags">
+            <span class="pm-tag pm-tag-primary">國內高端休閒旅客</span>
+            <span class="pm-tag pm-tag-primary">文化體驗型旅客</span>
+            <span class="pm-tag">婚宴宴會</span>
+            <span class="pm-tag">家庭旅遊</span>
+          </div>
+        </div>
+        <div class="pm-card">
+          <div class="pm-card-top">
+            <div>
+              <div class="pm-name">晶英薈旅</div>
+              <div class="pm-en">Silks X</div>
+            </div>
+            <div class="pm-price">NT$6,000–9,000</div>
+          </div>
+          <div class="pm-desc">2027年新品牌，以「豪宅式城市度假酒店」切入新興商務商圈，首站林口鎖定AI產業聚落帶來的高端商務需求。</div>
+          <div class="pm-tags">
+            <span class="pm-tag pm-tag-primary">科技業高階主管</span>
+            <span class="pm-tag pm-tag-primary">城市度假旅客</span>
+            <span class="pm-tag">商務長住客</span>
+            <span class="pm-tag">新興商圈消費族</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER ROW: Resort -->
+    <div class="pm-row">
+      <div class="pm-tier-col">
+        <div class="pm-tier-badge pm-resort">精品<br>度假</div>
+      </div>
+      <div class="pm-cards" style="grid-template-columns: 1fr;">
+        <div class="pm-card">
+          <div class="pm-card-top">
+            <div>
+              <div class="pm-name">晶泉丰旅</div>
+              <div class="pm-en">Wellspring by Silks</div>
+            </div>
+            <div class="pm-price">NT$4,000–7,000</div>
+          </div>
+          <div class="pm-desc">以私人溫泉湯屋為核心的精品度假品牌，強調靜謐獨享體驗。鎖定追求放鬆療癒的都會客群。現有北投、礁溪，2028年宜蘭頭城新館加入。</div>
+          <div class="pm-tags">
+            <span class="pm-tag pm-tag-primary">都會療癒型旅客</span>
+            <span class="pm-tag pm-tag-primary">溫泉愛好者</span>
+            <span class="pm-tag">情侶・夫妻週末出遊</span>
+            <span class="pm-tag">熟齡養生族群</span>
+            <span class="pm-tag">小家庭度假</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER ROW: Urban Design -->
+    <div class="pm-row" style="margin-bottom: 0;">
+      <div class="pm-tier-col">
+        <div class="pm-tier-badge pm-urban">設計<br>商旅</div>
+      </div>
+      <div class="pm-cards" style="grid-template-columns: 1fr;">
+        <div class="pm-card">
+          <div class="pm-card-top">
+            <div>
+              <div class="pm-name">捷絲旅</div>
+              <div class="pm-en">Just Sleep</div>
+            </div>
+            <div class="pm-price">NT$1,800–3,500</div>
+          </div>
+          <div class="pm-desc">以在地文化設計切入的三星商旅，集團布點最廣的擴張引擎。已跨足日本大阪（開幕第三個月即獲利），2027年大阪二館籌備中。</div>
+          <div class="pm-tags">
+            <span class="pm-tag pm-tag-primary">國內外自由行旅客</span>
+            <span class="pm-tag pm-tag-primary">商務出差族</span>
+            <span class="pm-tag">年輕設計旅行者</span>
+            <span class="pm-tag">日本訪台旅客</span>
+            <span class="pm-tag">學生・背包客</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="pm-divider"></div>
+
+    <!-- Non-room -->
+    <div class="pm-section-label">非客房事業</div>
+    <div class="pm-fnb-row">
+      <div class="pm-fnb-card">
+        <div class="pm-fnb-label">餐飲品牌輸出</div>
+        <div class="pm-fnb-title">三燔・Robin's・晶華軒等</div>
+        <div class="pm-fnb-desc">台北晶華旗艦店60%營收來自餐飲。各自有餐飲品牌將隨飯店新館拓點輸出，2027年林口新館導入三大品牌，形成飯店＋餐飲複合獲利模式。</div>
+        <div class="pm-tags" style="margin-top: 10px;">
+          <span class="pm-tag pm-tag-primary">本地餐飲消費者</span>
+          <span class="pm-tag">企業宴請</span>
+          <span class="pm-tag">家庭聚餐</span>
+        </div>
+      </div>
+      <div class="pm-fnb-card">
+        <div class="pm-fnb-label">特許加盟</div>
+        <div class="pm-fnb-title">達美樂披薩（台灣）</div>
+        <div class="pm-fnb-desc">台灣地區特許經營權，與飯店核心業務形成互補，目標客群與飯店品牌完全不重疊，穩定貢獻現金流。</div>
+        <div class="pm-tags" style="margin-top: 10px;">
+          <span class="pm-tag pm-tag-primary">大眾外送消費市場</span>
+          <span class="pm-tag">家庭外賣</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="pm-divider"></div>
+
+    <!-- Logic legend -->
+    <div class="pm-section-label">品牌分層邏輯</div>
+    <div class="pm-legend">
+      <div class="pm-legend-item">
+        <div class="pm-legend-title">台北晶華：旗艦複合體</div>
+        <div class="pm-legend-desc">飯店＋精品商場一體，靠「董娘經濟」驅動精品消費，餐飲佔整體營收60%，三大事業互相導流。</div>
+      </div>
+      <div class="pm-legend-item">
+        <div class="pm-legend-title">晶英系列：在地第一名</div>
+        <div class="pm-legend-desc">每個據點目標成為「一平方公里內的第一名」，以深度在地文化作為差異化護城河，不打價格戰。</div>
+      </div>
+      <div class="pm-legend-item">
+        <div class="pm-legend-title">晶泉丰旅：療癒度假利基</div>
+        <div class="pm-legend-desc">專攻溫泉度假的精品利基市場，填補晶英系列與捷絲旅之間的空白，鎖定熟齡與都會療癒客群。</div>
+      </div>
+      <div class="pm-legend-item">
+        <div class="pm-legend-title">捷絲旅：輕資產擴張引擎</div>
+        <div class="pm-legend-desc">集團布點最快的品牌，以較低房價擴大觸及範圍，同時作為海外市場（日本）的品牌輸出探路先鋒。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- IHG -->
+<section id="ihg">
+  <div class="section-header reveal">
+    <div class="section-num">05 — 與IHG的關係</div>
+    <div class="gold-bar"></div>
+    <h2>從品牌主人<br>到資本退場的精算</h2>
+    <p class="section-lead">晶華與IHG的關係，是一場歷時近二十年、以小博大的品牌資產操作，最終累計回收超越原始投資的1.4倍。</p>
+  </div>
+  <div class="deal-flow reveal">
+    <div class="deal-step">
+      <div class="deal-step-year">2010</div>
+      <div class="deal-step-title">買入100%</div>
+      <div class="deal-step-body">以5,600萬美元自Carlson集團收購麗晶全球品牌，取得17家飯店管理權與郵輪品牌授權。台灣飯店史首例跨國品牌收購。</div>
+    </div>
+    <div class="deal-step">
+      <div class="deal-step-year">2018</div>
+      <div class="deal-step-title">出售51%</div>
+      <div class="deal-step-body">以3,930萬美元出售麗晶全球業務51%予IHG，成立合資公司RHW，晶華持股49%仍擔任董事長。IHG主導全球至40家的拓展計畫。</div>
+    </div>
+    <div class="deal-step">
+      <div class="deal-step-year">2026</div>
+      <div class="deal-step-title">出售13%（第一階段）</div>
+      <div class="deal-step-body">依股東協議，IHG以2,002萬美元收購13%股權，晶華認列處分利益約3.31億台幣，挹注2026年首季獲利。</div>
+    </div>
+    <div class="deal-step">
+      <div class="deal-step-year">2027</div>
+      <div class="deal-step-title">出售12%（第二階段）</div>
+      <div class="deal-step-body">IHG再以1,848萬美元收購12%，完成後IHG持股76%，晶華剩餘24%，持續參與麗晶品牌全球發展分潤。</div>
+    </div>
+    <div class="deal-step">
+      <div class="deal-step-year">2028</div>
+      <div class="deal-step-title">選擇權：完全退場</div>
+      <div class="deal-step-body">晶華享有要求IHG以4,224萬美元買回剩餘24%的選擇權，可選擇完全套現，完成整個麗晶投資的資本循環。</div>
+    </div>
+  </div>
+  <div class="roi-box reveal">
+    <div>
+      <div class="roi-title">麗晶投資報酬總結</div>
+      <div class="roi-note">若2028年行使選擇權完全退場，晶華投資麗晶品牌的累計現金回收將達1.1億美元，投資報酬率約為96%，且在此期間完全保留台北晶華酒店的麗晶品牌使用權。</div>
+    </div>
+    <div class="roi-nums">
+      <div class="roi-num-item"><span class="val"><span>$</span>5,600萬</span><span class="lbl">原始投入（美元）</span></div>
+      <div class="roi-num-item"><span class="val"><span>$</span>7,780萬+</span><span class="lbl">已回收金額（美元）</span></div>
+      <div class="roi-num-item"><span class="val"><span>+</span>39%</span><span class="lbl">超越原始投資</span></div>
+      <div class="roi-num-item"><span class="val">台灣</span><span class="lbl">品牌使用權完整保留</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future">
+  <div class="section-header reveal">
+    <div class="section-num">06 — 未來佈局</div>
+    <div class="gold-bar"></div>
+    <h2>2026—2028<br>擴張路線圖</h2>
+    <p class="section-lead">雙軌並進：自有品牌深耕台灣，麗晶品牌在IHG主導下全球開花。2027年將迎來集團史上最密集的展店潮。</p>
+  </div>
+  <div class="roadmap reveal">
+    <div class="rm-row">
+      <div class="rm-year-col">2026</div>
+      <div class="rm-content-col">
+        <strong>起步年：中山新據點</strong>
+        <div class="rm-items">
+          <span class="rm-tag highlight">捷絲旅 台北中山館</span>
+          <span class="rm-tag">50間客房｜6月開幕</span>
+          <span class="rm-tag">集團第16家飯店</span>
+          <span class="rm-tag">中山北路黃金商圈</span>
+        </div>
+      </div>
+    </div>
+    <div class="rm-row">
+      <div class="rm-year-col">2027</div>
+      <div class="rm-content-col">
+        <strong>擴張高峰年：三館齊發，含海外新據點</strong>
+        <div class="rm-items">
+          <span class="rm-tag highlight">林口晶英薈旅（Silks X）</span>
+          <span class="rm-tag highlight">捷絲旅 林口館</span>
+          <span class="rm-tag overseas">捷絲旅 大阪心齋橋二館 🇯🇵</span>
+          <span class="rm-tag">進駐東森總部大樓高樓層</span>
+          <span class="rm-tag">三燔、Robin's、晶華軒餐飲同步輸出</span>
+        </div>
+      </div>
+    </div>
+    <div class="rm-row">
+      <div class="rm-year-col">2028</div>
+      <div class="rm-content-col">
+        <strong>休閒度假版圖擴張，IHG選擇權年</strong>
+        <div class="rm-items">
+          <span class="rm-tag highlight">宜蘭頭城 晶泉丰旅</span>
+          <span class="rm-tag highlight">捷絲旅 墾丁白沙灣館</span>
+          <span class="rm-tag">可行使4,224萬美元選擇權退出麗晶剩餘24%</span>
+          <span class="rm-tag">東台灣＋南台灣度假版圖完整</span>
+        </div>
+      </div>
+    </div>
+    <div class="rm-row">
+      <div class="rm-year-col">2028+</div>
+      <div class="rm-content-col">
+        <strong>麗晶全球開幕潮（IHG主導）</strong>
+        <div class="rm-items">
+          <span class="rm-tag overseas">麗晶品牌：現11家 → 目標40家 🌏</span>
+          <span class="rm-tag">9個已簽約據點進入籌備期</span>
+          <span class="rm-tag">晶華持續收取品牌授權與管理費</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="section-header reveal">
+    <div class="section-num">07 — 核心戰略</div>
+    <div class="gold-bar"></div>
+    <h2>輕資產・重管理<br>多品牌・精分層</h2>
+    <p class="section-lead">潘思亮構建的競爭護城河，在於以管理能力而非資產規模取勝。</p>
+  </div>
+  <div class="strategy-grid reveal">
+    <div class="strat-card">
+      <div class="strat-icon">🏛️</div>
+      <div class="strat-title">輕資產・重管理</div>
+      <div class="strat-body">以品牌授權與委託經營為主要擴張模式，降低資本投入風險，提高資產周轉效率。新館多採租賃進駐或管理合約方式，讓集團能快速布點、靈活調整。</div>
+    </div>
+    <div class="strat-card">
+      <div class="strat-icon">🎯</div>
+      <div class="strat-title">精準分層・一平方公里第一</div>
+      <div class="strat-body">潘思亮的名言：「定位策略要精準到成為一平方公里內的第一名。」每個品牌鎖定特定客群，每個據點深度結合在地文化元素，避免品牌間自相競食。</div>
+    </div>
+    <div class="strat-card">
+      <div class="strat-icon">🍽️</div>
+      <div class="strat-title">餐飲是核心競爭力</div>
+      <div class="strat-body">台北晶華旗艦店60%營收來自餐飲，遠高於業界水準。三燔、Robin's牛排館、晶華軒等自有餐飲品牌將隨飯店新館輸出，形成飯店＋餐飲的複合獲利模式。</div>
+    </div>
+    <div class="strat-card">
+      <div class="strat-icon">💎</div>
+      <div class="strat-title">麗晶精品的「董娘經濟」</div>
+      <div class="strat-body">旗艦店地下商場匯聚50+頂級品牌，消費客群以企業高層眷屬為主。在全球精品消費下行壓力下仍逆勢成長，是集團高端消費布局的重要護城河。</div>
+    </div>
+    <div class="strat-card">
+      <div class="strat-icon">🌏</div>
+      <div class="strat-title">台灣深耕 ＋ 亞洲輸出</div>
+      <div class="strat-body">以台灣為根據地，精準選擇日本作為第一個海外市場（大阪心齋橋），以台灣的服務美學切入日本市場，驗證可複製的國際管理能力，為未來亞洲擴張奠基。</div>
+    </div>
+    <div class="strat-card">
+      <div class="strat-icon">♻️</div>
+      <div class="strat-title">品牌資本的精算退場</div>
+      <div class="strat-body">麗晶股權的分階段出售，是一種「賣品牌、留品牌使用權」的精妙設計——台北晶華仍是麗晶旗艦，但資本已超額回收，釋出的現金可投入本業擴張。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIALS -->
+<section id="financials">
+  <div class="section-header reveal">
+    <div class="section-num">08 — 財務表現</div>
+    <div class="gold-bar"></div>
+    <h2>近年關鍵財務數據</h2>
+    <p class="section-lead">2025年全年營收創近八年新高，本業獲利再締新猷，集團信心看好2026年持續成長。</p>
+  </div>
+  <div class="fin-grid reveal">
+    <div class="fin-card">
+      <div class="fin-val">68.33億</div>
+      <div class="fin-label">2025年全年合併營收</div>
+      <div class="fin-note">年增 8.5%，近八年新高</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-val">7.93元</div>
+      <div class="fin-label">2025年前三季每股盈餘</div>
+      <div class="fin-note">本業獲利再締新猷</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-val">10.57元</div>
+      <div class="fin-label">2024年全年每股盈餘</div>
+      <div class="fin-note">剔除太魯閣地震影響後年增4.94%</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-val">136%</div>
+      <div class="fin-label">2024年現金股利配息率</div>
+      <div class="fin-note">每股配息14.36元，歷史次高</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-val">60%</div>
+      <div class="fin-label">台北晶華餐飲佔比</div>
+      <div class="fin-note">客房23%、麗晶精品15%</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-val">↑</div>
+      <div class="fin-label">2026年展望</div>
+      <div class="fin-note">集團信心「一定會更好」</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section id="insight">
+  <div class="section-header reveal">
+    <div class="section-num">09 — 分析洞察</div>
+    <div class="gold-bar"></div>
+    <h2>退出麗晶全球股權<br>之後的戰略邏輯</h2>
+  </div>
+  <div class="insight-quote reveal">
+    「退出的不是奢華路線，而是全球奢華品牌的投資人角色。<br>台北晶華作為麗晶旗艦的地位，合約保護，屹立不動。」
+  </div>
+  <div class="insight-grid reveal">
+    <div class="insight-item">
+      <div class="insight-item-title">核心矛盾的解答</div>
+      <div class="insight-item-body">晶華2028年若完全退出麗晶股權，台北晶華酒店仍保有麗晶品牌使用權，依然以「Regent Taipei」之名運營。晶華從「品牌股東」回歸「品牌授權使用者」，地位不同但價值不減。</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-item-title">資本效益最大化</div>
+      <div class="insight-item-body">從投入5,600萬美元到累計回收可能超過1.1億美元，晶華透過分階段稀釋持股，完成一場教科書等級的品牌資產套利——用一個國際品牌的擁有權，換來超額資本回報，再投入本業。</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-item-title">未來重心的真正轉移</div>
+      <div class="insight-item-body">資本退場後，晶華的增長重心將更聚焦於：自有品牌（晶英、晶泉丰旅、捷絲旅）的台灣多點擴張、日本市場的品牌輸出驗證、餐飲品牌的複合業態，以及麗晶精品的精緻零售生態。</div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-item-title">競爭環境的應對</div>
+      <div class="insight-item-body">面對四季、柏悅、安達仕等國際奢華品牌相繼進駐台灣，潘思亮的態度是歡迎競爭帶動整體房價水漲船高。晶華的護城河在於深厚的在地文化積累與餐飲、精品商場的複合業態，而非單純客房競爭。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Silks Hotel Group｜晶華國際酒店集團</div>
+  <div class="footer-note">本報告整理自公開資訊與媒體報導｜資料截至 2026 年 6 月</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
